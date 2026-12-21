@@ -1,0 +1,28 @@
+/* Prototype-only helpers: the page itself uses the site's own CSS above. */
+.product-gallery-main-img{transform-origin:50% 50%}
+.product-gallery-main.is-zoom .product-gallery-main-img{transform:scale(2)}
+
+/* mobile carousel (the site uses Swiper here; same look, plain scroll) */
+.pm-wrap{position:relative}
+.pm-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.25rem}
+.pm-track::-webkit-scrollbar{display:none}
+.pm-track .product-gallery-slide{flex:0 0 100%;scroll-snap-align:center}
+.pm-track img{max-width:100%;max-height:100%;object-fit:contain}
+
+/* viewer */
+.pv{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;background:color-mix(in srgb,var(--background) 96%,transparent)}
+.pv.open{display:flex}
+.pv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;font-size:14px;color:var(--foreground)}
+.pv-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.pv-stage img{max-width:min(92vw,1100px);max-height:100%;object-fit:contain}
+.pv-btn{border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:9999px;width:44px;height:44px;display:grid;place-items:center;font-size:20px}
+.pv-prev,.pv-next{position:absolute;top:50%;transform:translateY(-50%)}
+.pv-prev{left:16px}.pv-next{right:16px}
+.pv-close{width:auto;padding:0 14px;font-size:14px;height:36px}
+.pv-thumbs{display:flex;gap:8px;justify-content:center;padding:12px;overflow:auto}
+.pv-thumbs button{flex:none;width:56px;height:56px;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:4px}
+.pv-thumbs button[aria-current="true"]{border-color:var(--primary)}
+.pv-thumbs img{width:100%;height:100%;object-fit:contain}
+
+/* note pins (shown only when the wrapper turns notes on) */
+.pin{position:absolute;z-index:900;width:24px;height:24px;border-radius:50%;background:#f5b342;color:#1a1200;font:700 12px/24px Cairo,sans-serif;text-align:center;box-shadow:0 0 0 4px #f5b34233;pointer-events:none}
